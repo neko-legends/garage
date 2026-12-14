@@ -1,6 +1,22 @@
 # garage
 threejs image to voxel 3d bench
 
+## 2026-12-14 update: DeepSeek V4.1 Flash 1214 (`119 / 180` — 6-for-6 region sweep)
+
+Official **DeepSeek V4.1 Flash 1214** (`deepseek-ai/DeepSeek-V4.1-Flash-1214 @ 8108c1f4` on `spark-ds41f:1214`, vLLM 0.35 + TileLang, TP-4 across our 4× DGX Sparks) ran the exact same voxel three.js prompt (`f88e8390…`), starter, tools, and blinded GPT-6 Astra 6-region referee (`seed 20261016`, lower of 2 orders kept):
+
+- **Referee total:** **`119 / 180`** — **new all-time record**, winning 4 regions outright (`pegboard 20`, `window/door 21`, `barrels/crate 21`, `lower-left 16`) and tying #1 on the other 2 (`cabinet/lamps 24`, `car 17`). Beats `GLM-5.3-Flash FP4` (`103`) in less than half the time (`36 m 39 s` vs `82 m 31 s`), beats `DeepSeek 1017` (`98`) by `+21`, and even outscores every previous Blender MCP build (`108` high).
+- **Pixel sanity (`sanity-d14.json`):** **`0.792`** colour-histogram intersection (highest of all 5 models), `0.4%` empty background, `0` console errors, `2.09 s` software WebGL render.
+- **Playable build & record:** [`voxel/deepseek-v4.1-flash-1214/BUILD.md`](voxel/deepseek-v4.1-flash-1214/BUILD.md) · [`voxel/referee/results-d14.jsonl`](voxel/referee/results-d14.jsonl)
+
+![DeepSeek V4.1 Flash 1214 Blinded Referee Scorecard (119/180)](charts/dsv41-1214-garage-scorecard.png)
+
+| Reference image | DeepSeek V4.1 Flash 1214 (pure Three.js · `119 / 180` · `36 m 39 s`) |
+| :-: | :-: |
+| <img alt="Reference voxel garage image" src="ref.webp" width="440"> | <img alt="DeepSeek V4.1 Flash 1214 Three.js voxel garage build" src="charts/dsv41-1214-garage-final.png" width="440"> |
+
+---
+
 ## Four models, both tests (2026-10-17)
 
 Four models have now run both garage tests with the same prompt file (sha256 `f88e8390…` for voxel, `91540b15…` for
@@ -138,6 +154,7 @@ static server).*
 | Nemotron 3.5 Super VL | 23 m 31 s | 6.73 M (6.47 M) | 114.5 k | 57 | 60 (5) | 25 runs, 55 model calls | 18 | yes |
 | DeepSeek V4.1 Flash 1017 (2026-10-17) | 26 m 51 s | 9.34 M (9.08 M) | 159.8 k | 74 | 73 (2) | 26 runs, 39 model calls | 13 | yes |
 | GLM-5.3-Flash FP4 (2026-10-17) | 82 m 31 s | 14.63 M (14.34 M) ³ | 290.0 k ³ | 81 | 81 (3) | 55 runs, 76 model calls | 11 | yes |
+| **DeepSeek V4.1 Flash 1214 (2026-12-14)** | 36 m 39 s | 34.29 M (34.03 M, **99.2%**) | 247.2 k | 172 | 171 (2) | 76 runs, 80 model calls | 33 | yes |
 
 - **Tokens** come from the Spark server's own counters, before and after each run: agent plus vision harness. For
   Nemotron, pi's per-request usage plus the harness log equals the server delta to the token. For DeepSeek, pi
@@ -159,15 +176,15 @@ judged twice, with the reference first and then second (seed 20261016), and the 
 Boxes: [`voxel/referee/regions.json`](voxel/referee/regions.json). Raw verdicts:
 [`voxel/referee/results.jsonl`](voxel/referee/results.jsonl).
 
-| Region (each /30) | DeepSeek | Nemotron | DeepSeek 1017 | GLM-5.3-Flash |
-|---|---|---|---|---|
-| Pegboard + workbench | **17** | 8 | 16 | **17** |
-| Cabinet, plant, lamps | 11 | 10 | **24** | 23 |
-| Window + roll-up door | 17 | 11 | 18 | **19** |
-| Car on its pad | 15 | 11 | **17** | 16 |
-| Barrels + crate | 13 | 11 | **14** | **14** |
-| Lower-left props + mat | **14** | 9 | 9 | **14** |
-| **Total (/180)** | **87** | **60** | **98** | **103** |
+| Region (each /30) | **DeepSeek 1214** | GLM-5.3-Flash | DeepSeek 1017 | DeepSeek (prev) | Nemotron |
+|---|---:|---:|---:|---:|---:|
+| Pegboard + workbench | **20** | 17 | 16 | 17 | 8 |
+| Cabinet, plant, lamps | **24** | 23 | **24** | 11 | 10 |
+| Window + roll-up door | **21** | 19 | 18 | 17 | 11 |
+| Car on its pad | **17** | 16 | **17** | 15 | 11 |
+| Barrels + crate | **21** | 14 | 14 | 13 | 11 |
+| Lower-left props + mat | **16** | 14 | 9 | 14 | 9 |
+| **Total (/180)** | **119** | 103 | 98 | 87 | 60 |
 
 Between the first two, DeepSeek wins all six regions. Its verdicts flipped with presentation order on 6 dimensions, Nemotron's on 11.
 The 2026-10-17 runs were scored the same way, one build at a time with the same seed (1017: [`results-d17.jsonl`](voxel/referee/results-d17.jsonl), 9 flips; GLM: [`results-glm.jsonl`](voxel/referee/results-glm.jsonl), 4 flips).
