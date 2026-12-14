@@ -7,7 +7,7 @@ Official **DeepSeek V4.1 Flash 1214** (`deepseek-ai/DeepSeek-V4.1-Flash-1214 @ 8
 
 - **Referee total:** **`119 / 180`** — **new all-time record**, winning 4 regions outright (`pegboard 20`, `window/door 21`, `barrels/crate 21`, `lower-left 16`) and tying #1 on the other 2 (`cabinet/lamps 24`, `car 17`). Beats `GLM-5.3-Flash FP4` (`103`) in less than half the time (`36 m 39 s` vs `82 m 31 s`), beats `DeepSeek 1017` (`98`) by `+21`, and even outscores every previous Blender MCP build (`108` high).
 - **Pixel sanity (`sanity-d14.json`):** **`0.792`** colour-histogram intersection (highest of all 5 models), `0.4%` empty background, `0` console errors, `2.09 s` software WebGL render.
-- **Playable build & record:** [`voxel/deepseek-v4.1-flash-1214/BUILD.md`](voxel/deepseek-v4.1-flash-1214/BUILD.md) · [`voxel/referee/results-d14.jsonl`](voxel/referee/results-d14.jsonl)
+- **Playable build, video & record:** [🎬 Build timelapse + 3D orbit on X](https://x.com/softpoo/status/2132590827952320863) · [`voxel/deepseek-v4.1-flash-1214/BUILD.md`](voxel/deepseek-v4.1-flash-1214/BUILD.md) · [`voxel/referee/results-d14.jsonl`](voxel/referee/results-d14.jsonl)
 
 ![DeepSeek V4.1 Flash 1214 Blinded Referee Scorecard (119/180)](charts/dsv41-1214-garage-scorecard.png)
 
