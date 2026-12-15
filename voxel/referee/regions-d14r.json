@@ -1,0 +1,44 @@
+{
+ "ref": "ref.png",
+ "builds": {
+  "d14r": "d14r-final.png"
+ },
+ "regions": [
+  {
+   "name": "pegboard_bench",
+   "question": "pegboard with hanging tools (count them), workbench with red drawer units (count drawers), items on the bench",
+   "ref": [140, 95, 410, 430],
+   "d14r": [170, 115, 440, 360]
+  },
+  {
+   "name": "cabinet_plant_lamps",
+   "question": "wall lamps (count, warm glow), grey cabinet with drawers and doors, potted plant, box on top",
+   "ref": [450, 0, 480, 340],
+   "d14r": [430, 20, 520, 325]
+  },
+  {
+   "name": "window_door",
+   "question": "window (count panes, blue sky), low shelf under it, roll-up garage door with horizontal slats and frame",
+   "ref": [900, 50, 636, 440],
+   "d14r": [860, 75, 600, 395]
+  },
+  {
+   "name": "car_pad",
+   "question": "white voxel sports car (shape, black windows, visible wheels count), dark parking pad with yellow/black corner markings, yellow wheel stop",
+   "ref": [260, 300, 1000, 564],
+   "d14r": [325, 265, 765, 550]
+  },
+  {
+   "name": "right_props",
+   "question": "barrels (count, colours), wooden crate, stacked items",
+   "ref": [1290, 410, 246, 350],
+   "d14r": [1120, 345, 310, 260]
+  },
+  {
+   "name": "lowerleft_props",
+   "question": "stacked grey blocks/stones, red toolbox, black mat with yellow pattern",
+   "ref": [40, 390, 290, 374],
+   "d14r": [85, 335, 280, 355]
+  }
+ ]
+}

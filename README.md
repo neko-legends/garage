@@ -11,9 +11,11 @@ Official **DeepSeek V4.1 Flash 1214** (`deepseek-ai/DeepSeek-V4.1-Flash-1214 @ 8
 
 ![DeepSeek V4.1 Flash 1214 Blinded Referee Scorecard (119/180)](charts/dsv41-1214-garage-scorecard.png)
 
-| Reference image | DeepSeek V4.1 Flash 1214 (pure Three.js · `119 / 180` · `36 m 39 s`) |
-| :-: | :-: |
-| <img alt="Reference voxel garage image" src="ref.webp" width="440"> | <img alt="DeepSeek V4.1 Flash 1214 Three.js voxel garage build" src="charts/dsv41-1214-garage-final.png" width="440"> |
+| Reference image | Stock `1214` (`119 / 180` · `36 m 39 s`) | **`ressl` 1214 uncensored — LIVE** (`119 / 180` · `32 m 49 s`) |
+| :-: | :-: | :-: |
+| <img alt="Reference voxel garage image" src="ref.webp" width="300"> | <img alt="Stock DeepSeek V4.1 Flash 1214 Three.js voxel garage build" src="charts/dsv41-1214-garage-final.png" width="300"> | <img alt="ressl DeepSeek V4.1 Flash 1214 uncensored Three.js voxel garage build" src="charts/dsv41-1214-ressl-garage-final.png" width="300"> |
+
+*Live `ressl/DeepSeek-V4.1-Flash-1214-uncensored` build record: [`voxel/deepseek-v4.1-flash-1214-ressl/BUILD.md`](voxel/deepseek-v4.1-flash-1214-ressl/BUILD.md) · [`voxel/referee/results-d14r.jsonl`](voxel/referee/results-d14r.jsonl).*
 
 ---
 
@@ -155,6 +157,7 @@ static server).*
 | DeepSeek V4.1 Flash 1017 (2026-10-17) | 26 m 51 s | 9.34 M (9.08 M) | 159.8 k | 74 | 73 (2) | 26 runs, 39 model calls | 13 | yes |
 | GLM-5.3-Flash FP4 (2026-10-17) | 82 m 31 s | 14.63 M (14.34 M) ³ | 290.0 k ³ | 81 | 81 (3) | 55 runs, 76 model calls | 11 | yes |
 | **DeepSeek V4.1 Flash 1214 (2026-12-14)** | 36 m 39 s | 34.29 M (34.03 M, **99.2%**) | 247.2 k | 172 | 171 (2) | 76 runs, 80 model calls | 33 | yes |
+| **DeepSeek V4.1 Flash 1214 `ressl` uncensored (2026-12-14)** | 32 m 49 s | 15.79 M (15.60 M, **98.8%**) | 234.3 k | 91 | 90 (1) | 54 runs, 72 model calls | 32 | yes |
 
 - **Tokens** come from the Spark server's own counters, before and after each run: agent plus vision harness. For
   Nemotron, pi's per-request usage plus the harness log equals the server delta to the token. For DeepSeek, pi
